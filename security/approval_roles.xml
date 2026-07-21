@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="privilege_role_ceo" model="res.groups.privilege">
+        <field name="name">CEO</field>
+        <field name="category_id" ref="base.module_category_human_resources"/>
+        <field name="sequence">100</field>
+    </record>
+
+    <record id="group_role_ceo" model="res.groups">
+        <field name="name">Yes</field>
+        <field name="privilege_id" ref="privilege_role_ceo"/>
+        <field name="implied_ids" eval="[Command.link(ref('group_approval_approver'))]"/>
+    </record>
+
+    <record id="privilege_role_cfo" model="res.groups.privilege">
+        <field name="name">CFO</field>
+        <field name="category_id" ref="base.module_category_human_resources"/>
+        <field name="sequence">101</field>
+    </record>
+
+    <record id="group_role_cfo" model="res.groups">
+        <field name="name">Yes</field>
+        <field name="privilege_id" ref="privilege_role_cfo"/>
+        <field name="implied_ids" eval="[Command.link(ref('group_approval_approver'))]"/>
+    </record>
+
+    <record id="privilege_role_general_manager" model="res.groups.privilege">
+        <field name="name">General Manager</field>
+        <field name="category_id" ref="base.module_category_human_resources"/>
+        <field name="sequence">102</field>
+    </record>
+
+    <record id="group_role_general_manager" model="res.groups">
+        <field name="name">Yes</field>
+        <field name="privilege_id" ref="privilege_role_general_manager"/>
+        <field name="implied_ids" eval="[Command.link(ref('group_approval_approver'))]"/>
+    </record>
+
+    <record id="privilege_role_hr_manager" model="res.groups.privilege">
+        <field name="name">HR Manager</field>
+        <field name="category_id" ref="base.module_category_human_resources"/>
+        <field name="sequence">103</field>
+    </record>
+
+    <record id="group_role_hr_manager" model="res.groups">
+        <field name="name">Yes</field>
+        <field name="privilege_id" ref="privilege_role_hr_manager"/>
+        <field name="implied_ids" eval="[Command.link(ref('group_approval_approver'))]"/>
+    </record>
+
+    <record id="privilege_role_finance_manager" model="res.groups.privilege">
+        <field name="name">Finance Manager</field>
+        <field name="category_id" ref="base.module_category_human_resources"/>
+        <field name="sequence">104</field>
+    </record>
+
+    <record id="group_role_finance_manager" model="res.groups">
+        <field name="name">Yes</field>
+        <field name="privilege_id" ref="privilege_role_finance_manager"/>
+        <field name="implied_ids" eval="[Command.link(ref('group_approval_approver'))]"/>
+    </record>
+
+    <record id="privilege_role_procurement_manager" model="res.groups.privilege">
+        <field name="name">Procurement Manager</field>
+        <field name="category_id" ref="base.module_category_human_resources"/>
+        <field name="sequence">105</field>
+    </record>
+
+    <record id="group_role_procurement_manager" model="res.groups">
+        <field name="name">Yes</field>
+        <field name="privilege_id" ref="privilege_role_procurement_manager"/>
+        <field name="implied_ids" eval="[Command.link(ref('group_approval_approver'))]"/>
+    </record>
+
+    <record id="privilege_role_department_manager" model="res.groups.privilege">
+        <field name="name">Department Manager</field>
+        <field name="category_id" ref="base.module_category_human_resources"/>
+        <field name="sequence">106</field>
+    </record>
+
+    <record id="group_role_department_manager" model="res.groups">
+        <field name="name">Yes</field>
+        <field name="privilege_id" ref="privilege_role_department_manager"/>
+        <field name="implied_ids" eval="[Command.link(ref('group_approval_approver'))]"/>
+    </record>
+
+</odoo>

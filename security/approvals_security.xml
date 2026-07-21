@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Approval Request: row-level visibility -->
+    <record id="approval_request_rule_own" model="ir.rule">
+        <field name="name">Approval Request: own requests</field>
+        <field name="model_id" ref="model_approval_request"/>
+        <field name="groups" eval="[(4, ref('group_approval_user'))]"/>
+        <field name="domain_force">[('request_owner_id', '=', user.id)]</field>
+    </record>
+
+    <record id="approval_request_rule_approver" model="ir.rule">
+        <field name="name">Approval Request: assigned as approver</field>
+        <field name="model_id" ref="model_approval_request"/>
+        <field name="groups" eval="[(4, ref('group_approval_approver'))]"/>
+        <field name="domain_force">[('approver_ids.user_id', '=', user.id)]</field>
+    </record>
+
+    <record id="approval_request_rule_manager" model="ir.rule">
+        <field name="name">Approval Request: all requests</field>
+        <field name="model_id" ref="model_approval_request"/>
+        <field name="groups" eval="[(4, ref('group_approval_manager'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+
+    <!-- Approval Approver lines: follow the visibility of their request -->
+    <record id="approval_approver_rule_own" model="ir.rule">
+        <field name="name">Approval Approver: own request lines</field>
+        <field name="model_id" ref="model_approval_approver"/>
+        <field name="groups" eval="[(4, ref('group_approval_user'))]"/>
+        <field name="domain_force">[('request_id.request_owner_id', '=', user.id)]</field>
+    </record>
+
+    <record id="approval_approver_rule_approver" model="ir.rule">
+        <field name="name">Approval Approver: assigned request lines</field>
+        <field name="model_id" ref="model_approval_approver"/>
+        <field name="groups" eval="[(4, ref('group_approval_approver'))]"/>
+        <field name="domain_force">[('request_id.approver_ids.user_id', '=', user.id)]</field>
+    </record>
+
+    <record id="approval_approver_rule_manager" model="ir.rule">
+        <field name="name">Approval Approver: all lines</field>
+        <field name="model_id" ref="model_approval_approver"/>
+        <field name="groups" eval="[(4, ref('group_approval_manager'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+
+    <!-- Multi-company: global rules, applied on top of the group rules above -->
+    <record id="approval_request_rule_company" model="ir.rule">
+        <field name="name">Approval Request: multi-company</field>
+        <field name="model_id" ref="model_approval_request"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="approval_category_rule_company" model="ir.rule">
+        <field name="name">Approval Category: multi-company</field>
+        <field name="model_id" ref="model_approval_category"/>
+        <field name="global" eval="True"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+</odoo>
