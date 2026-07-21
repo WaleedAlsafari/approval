@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <menuitem id="menu_approval_root"
+              name="Approvals"
+              web_icon="approvals,static/description/icon.png"
+              sequence="90"/>
+
+    <menuitem id="menu_approval_request"
+              name="My Requests"
+              parent="menu_approval_root"
+              action="action_approval_request"
+              groups="group_approval_user"
+              sequence="10"/>
+
+    <menuitem id="menu_approval_to_approve"
+              name="To Approve"
+              parent="menu_approval_root"
+              action="action_approval_request_to_approve"
+              groups="group_approval_approver"
+              sequence="20"/>
+
+    <menuitem id="menu_approval_config"
+              name="Configuration"
+              parent="menu_approval_root"
+              groups="group_approval_manager"
+              sequence="90"/>
+
+    <menuitem id="menu_approval_category"
+              name="Request Types"
+              parent="menu_approval_config"
+              action="action_approval_category"
+              groups="group_approval_manager"
+              sequence="10"/>
+
+</odoo>
