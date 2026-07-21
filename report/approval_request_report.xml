@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_report_approval_request" model="ir.actions.report">
+        <field name="name">Approval Request</field>
+        <field name="model">approval.request</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">approvals.report_approval_request</field>
+        <field name="report_file">approvals.report_approval_request</field>
+        <field name="print_report_name">'Approval - %s' % (object.reference)</field>
+        <field name="binding_model_id" ref="model_approval_request"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="report_approval_request_document">
+        <t t-call="web.external_layout">
+            <t t-set="doc" t-value="doc.with_context(lang=doc.request_owner_id.lang)"/>
+            <div class="page">
+                <h2>
+                    Approval Request
+                    <span t-field="doc.reference"/>
+                </h2>
+
+                <div class="row mt32 mb32">
+                    <div class="col-6">
+                        <strong>Title:</strong>
+                        <span t-field="doc.name"/><br/>
+                        <strong>Type:</strong>
+                        <span t-field="doc.category_id"/><br/>
+                        <strong>Status:</strong>
+                        <span t-field="doc.state"/>
+                    </div>
+                    <div class="col-6">
+                        <strong>Requested by:</strong>
+                        <span t-field="doc.request_owner_id"/><br/>
+                        <strong>Request date:</strong>
+                        <span t-field="doc.request_date"/><br/>
+                        <strong>Approvals:</strong>
+                        <span t-field="doc.approved_count"/> / <span t-field="doc.approver_count"/>
+                    </div>
+                </div>
+
+                <div t-if="doc.description" class="mb32">
+                    <strong>Description</strong>
+                    <p t-field="doc.description"/>
+                </div>
+
+                <table class="table table-sm o_main_table" t-if="doc.approver_ids">
+                    <thead>
+                        <tr>
+                            <th>Approver</th>
+                            <th>Status</th>
+                            <th class="text-end">Decision Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr t-foreach="doc.approver_ids" t-as="line">
+                            <td><span t-field="line.user_id"/></td>
+                            <td><span t-field="line.status"/></td>
+                            <td class="text-end"><span t-field="line.approval_date"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </t>
+    </template>
+
+    <template id="report_approval_request">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="approvals.report_approval_request_document"/>
+            </t>
+        </t>
+    </template>
+
+</odoo>
