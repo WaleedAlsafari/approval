@@ -15,9 +15,15 @@ class ApprovalCategory(models.Model):
         'ir.model',
         string="Applies To",
         ondelete='cascade',
+        domain="[('id', 'in', available_model_ids)]",
         help="Leave empty for standalone requests that are not linked to a document.",
     )
     model_name = fields.Char(related='model_id.model', store=True, index=True)
+    available_model_ids = fields.Many2many(
+        'ir.model',
+        string="Available Models",
+        compute='_compute_available_model_ids',
+    )
     domain = fields.Char(
         string="Condition",
         default='[]',
@@ -26,7 +32,7 @@ class ApprovalCategory(models.Model):
     company_id = fields.Many2one(
         'res.company',
         string="Company",
-        help="Leave empty to make this request type available to every company.",
+        default=lambda self: self.env.company,
     )
     approval_minimum = fields.Integer(
         string="Minimum Approvals",
@@ -71,6 +77,21 @@ class ApprovalCategory(models.Model):
         roles = self._company_role_groups()
         for category in self:
             category.available_role_ids = roles
+
+    def _compute_available_model_ids(self):
+        models = self._mixin_models()
+        for category in self:
+            category.available_model_ids = models
+
+    @api.model
+    def _mixin_models(self):
+        mixin = self.env.registry['approval.mixin']
+        names = [
+            name for name in self.env.registry
+            if not self.env.registry[name]._abstract
+            and issubclass(self.env.registry[name], mixin)
+        ]
+        return self.env['ir.model'].sudo().search([('model', 'in', names)])
 
     @api.model
     def _company_role_groups(self):

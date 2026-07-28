@@ -12,12 +12,11 @@ class ApprovalMixin(models.AbstractModel):
     _name = 'approval.mixin'
     _description = "Approval Mixin"
 
-    approval_ids = fields.Many2many(
-        'approval.request',
-        string="Approvals",
+    approval_count = fields.Integer(
+        string="Approval Count",
         compute='_compute_approvals',
+        compute_sudo=True,
     )
-    approval_count = fields.Integer(string="Approval Count", compute='_compute_approvals')
     approval_state = fields.Selection(
         selection=[
             ('none', "No Approval"),
@@ -27,6 +26,7 @@ class ApprovalMixin(models.AbstractModel):
         ],
         string="Approval Status",
         compute='_compute_approvals',
+        compute_sudo=True,
     )
 
     def _compute_approvals(self):
@@ -41,7 +41,6 @@ class ApprovalMixin(models.AbstractModel):
             grouped[request.res_id] |= request
         for record in self:
             linked = grouped.get(record.id, requests.browse())
-            record.approval_ids = linked
             record.approval_count = len(linked)
             record.approval_state = APPROVAL_STATES.get(linked[-1:].state, 'none') if linked else 'none'
 
@@ -49,13 +48,14 @@ class ApprovalMixin(models.AbstractModel):
         self.ensure_one()
         return self.env['approval.category']._match_document(self)
 
-    def _approval_needed(self):
+    def _approval_request_states(self):
         self.ensure_one()
-        if self.env.context.get('approval_bypass'):
-            return False
-        if self.approval_state in ('pending', 'approved'):
-            return False
-        return bool(self._approval_categories())
+        requests = self.env['approval.request'].sudo().search([
+            ('res_model', '=', self._name),
+            ('res_id', '=', self.id),
+            ('state', '!=', 'cancelled'),
+        ])
+        return set(requests.mapped('state'))
 
     def _approval_request_values(self, category):
         self.ensure_one()
@@ -81,9 +81,18 @@ class ApprovalMixin(models.AbstractModel):
     def _approval_check(self):
         blocked = self.browse()
         for record in self:
-            if record._approval_needed():
-                record._approval_request_create()
+            if record.env.context.get('approval_bypass'):
+                continue
+            if not record._approval_categories():
+                continue
+            states = record._approval_request_states()
+            if 'submitted' in states:
                 blocked |= record
+                continue
+            if 'approved' in states:
+                continue
+            record._approval_request_create()
+            blocked |= record
         return blocked
 
     def _on_approval_approved(self):

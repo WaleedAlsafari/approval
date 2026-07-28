@@ -140,6 +140,12 @@ class ApprovalRequest(models.Model):
                 raise UserError(self.env._("You must select a request type before submitting."))
             approvers = request.category_id._resolve_approvers()
             if not approvers:
+                if request.category_id.approver_type == 'role':
+                    raise UserError(self.env._(
+                        "No user currently holds the role required by '%(name)s'. "
+                        "Assign the role to at least one user, or edit the request type.",
+                        name=request.category_id.name,
+                    ))
                 raise UserError(self.env._("The selected request type has no approvers configured."))
             if len(approvers) < request.category_id.approval_minimum:
                 raise UserError(self.env._(
@@ -184,7 +190,6 @@ class ApprovalRequest(models.Model):
             line._refuse()
             request.sudo().write({'state': 'refused'})
             request._clear_activities()
-            request._notify_decision()
             request._notify_document()
 
     def _document(self):
@@ -201,7 +206,6 @@ class ApprovalRequest(models.Model):
         document = self._document()
         if document is None or not hasattr(document, '_on_approval_approved'):
             return
-        document = document.with_context(approval_bypass=True)
         if self.state == 'approved':
             document._on_approval_approved()
         elif self.state == 'refused':
@@ -246,7 +250,6 @@ class ApprovalRequest(models.Model):
         if satisfied:
             self.sudo().write({'state': 'approved'})
             self._clear_activities()
-            self._notify_decision()
             self._notify_document()
 
     def _notify_approvers(self):
@@ -275,9 +278,3 @@ class ApprovalRequest(models.Model):
         if users is not None:
             domain.append(('user_id', 'in', users.ids))
         self.env['mail.activity'].sudo().search(domain).unlink()
-
-    def _notify_decision(self):
-        self.ensure_one()
-        template = self.env.ref('approvals.mail_template_approval_decision', raise_if_not_found=False)
-        if template:
-            template.sudo().send_mail(self.id, force_send=False)
