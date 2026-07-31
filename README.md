@@ -107,9 +107,9 @@ Each application connects to this engine through a small, separate bridge module
 The engine itself never depends on those applications, so you install only the
 bridges you need.
 
-* **Purchase** — approval before confirming a purchase order: https://github.com/WaleedAlsafari/approvals_purchase
-* **Sales** — approval before confirming a sale order: https://github.com/WaleedAlsafari/approvals_sale
-* **Time Off** — approval before validating a leave: https://github.com/WaleedAlsafari/approvals_hr_holidays
+* [Approvals for Purchase](https://github.com/WaleedAlsafari/approvals_purchase) — approval before confirming a purchase order
+* [Approvals for Sales](https://github.com/WaleedAlsafari/approvals_sale) — approval before confirming a sale order
+* [Approvals for Time Off](https://github.com/WaleedAlsafari/approvals_hr_holidays) — approval before validating a leave
 
 ---
 
