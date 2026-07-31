@@ -17,7 +17,6 @@
         'security/ir.model.access.csv',
         'security/approvals_security.xml',
         'data/approval_sequence.xml',
-        'data/mail_templates.xml',
         'views/approval_category_views.xml',
         'views/approval_request_views.xml',
         'views/approval_menus.xml',

@@ -21,6 +21,10 @@ class TestApprovalDocument(ApprovalCommon):
             'domain': "[('color', '>', 5)]",
         })
 
+    def test_available_models_excludes_plain_models(self):
+        available = self.env['approval.category']._mixin_models().mapped('model')
+        self.assertNotIn('res.partner', available)
+
     def test_rule_matches_document_over_threshold(self):
         matched = self.env['approval.category']._match_document(self.big_partner)
         self.assertIn(self.rule, matched)

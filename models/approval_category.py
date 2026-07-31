@@ -14,11 +14,11 @@ class ApprovalCategory(models.Model):
     model_id = fields.Many2one(
         'ir.model',
         string="Applies To",
-        ondelete='cascade',
+        ondelete='cascade', ##
         domain="[('id', 'in', available_model_ids)]",
         help="Leave empty for standalone requests that are not linked to a document.",
     )
-    model_name = fields.Char(related='model_id.model', store=True, index=True)
+    model_name = fields.Char(related='model_id.model', store=True, index=True) ##
     available_model_ids = fields.Many2many(
         'ir.model',
         string="Available Models",
@@ -60,7 +60,7 @@ class ApprovalCategory(models.Model):
     )
     role_ids = fields.Many2many(
         'res.groups',
-        'approval_category_role_rel',
+        'approval_category_role_rel', ##
         'category_id',
         'group_id',
         string="Roles",
