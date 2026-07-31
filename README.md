@@ -97,7 +97,19 @@ Draft → Submitted → Approved or Refused
 
 * Odoo Mail (`mail.thread`, `mail.activity`) for chatter, activities, and email
 * Odoo Users and Groups (`res.users`, `res.groups`) for approvers and company roles
-* Prepared for Sale, Purchase, and Time Off through the `approval.mixin` abstract model
+* Sale, Purchase, and Time Off through the `approval.mixin` abstract model
+
+---
+
+## Bridge Modules
+
+Each application connects to this engine through a small, separate bridge module.
+The engine itself never depends on those applications, so you install only the
+bridges you need.
+
+* **Purchase** — approval before confirming a purchase order: https://github.com/WaleedAlsafari/approvals_purchase
+* **Sales** — approval before confirming a sale order: https://github.com/WaleedAlsafari/approvals_sale
+* **Time Off** — approval before validating a leave: https://github.com/WaleedAlsafari/approvals_hr_holidays
 
 ---
 
