@@ -1,0 +1,189 @@
+# Arabic translation for the Approvals module.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: Arabic\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#. module: approvals
+msgid "Approvals"
+msgstr "الموافقات"
+
+#. module: approvals
+msgid "Approval Request"
+msgstr "طلب موافقة"
+
+#. module: approvals
+msgid "Approval Category"
+msgstr "نوع الطلب"
+
+#. module: approvals
+msgid "Approval Approver Line"
+msgstr "سطر الموافقة"
+
+#. module: approvals
+msgid "Request Types"
+msgstr "أنواع الطلبات"
+
+#. module: approvals
+msgid "My Requests"
+msgstr "طلباتي"
+
+#. module: approvals
+msgid "To Approve"
+msgstr "بانتظار موافقتي"
+
+#. module: approvals
+msgid "Approval Requests"
+msgstr "طلبات الموافقة"
+
+#. module: approvals
+msgid "Configuration"
+msgstr "الإعدادات"
+
+#. module: approvals
+msgid "Reference"
+msgstr "المرجع"
+
+#. module: approvals
+msgid "Title"
+msgstr "العنوان"
+
+#. module: approvals
+msgid "Type"
+msgstr "النوع"
+
+#. module: approvals
+msgid "Request Owner"
+msgstr "مقدم الطلب"
+
+#. module: approvals
+msgid "Request Date"
+msgstr "تاريخ الطلب"
+
+#. module: approvals
+msgid "Description"
+msgstr "الوصف"
+
+#. module: approvals
+msgid "Status"
+msgstr "الحالة"
+
+#. module: approvals
+msgid "Approvers"
+msgstr "الموافقون"
+
+#. module: approvals
+msgid "Approver"
+msgstr "الموافق"
+
+#. module: approvals
+msgid "Minimum Approvals"
+msgstr "الحد الأدنى للموافقات"
+
+#. module: approvals
+msgid "Requires All Approvers"
+msgstr "يتطلب موافقة الجميع"
+
+#. module: approvals
+msgid "Decision Date"
+msgstr "تاريخ القرار"
+
+#. module: approvals
+msgid "Your Status"
+msgstr "حالتك"
+
+#. module: approvals
+msgid "Draft"
+msgstr "مسودة"
+
+#. module: approvals
+msgid "Submitted"
+msgstr "مقدَّم"
+
+#. module: approvals
+msgid "Approved"
+msgstr "معتمد"
+
+#. module: approvals
+msgid "Refused"
+msgstr "مرفوض"
+
+#. module: approvals
+msgid "Cancelled"
+msgstr "ملغي"
+
+#. module: approvals
+msgid "Pending"
+msgstr "بانتظار الرد"
+
+#. module: approvals
+msgid "Submit"
+msgstr "تقديم"
+
+#. module: approvals
+msgid "Approve"
+msgstr "موافقة"
+
+#. module: approvals
+msgid "Refuse"
+msgstr "رفض"
+
+#. module: approvals
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: approvals
+msgid "Reset to Draft"
+msgstr "إعادة إلى مسودة"
+
+#. module: approvals
+msgid "Not an approver"
+msgstr "لست من الموافقين"
+
+#. module: approvals
+msgid "You are not an approver on this request."
+msgstr "أنت لست ضمن الموافقين على هذا الطلب."
+
+#. module: approvals
+msgid "You can only respond on your own approval line."
+msgstr "يمكنك الرد على سطر الموافقة الخاص بك فقط."
+
+#. module: approvals
+msgid "You have already responded to this request."
+msgstr "لقد سبق أن رددت على هذا الطلب."
+
+#. module: approvals
+msgid "You can only act on a submitted request."
+msgstr "لا يمكنك التصرف إلا على طلب تم تقديمه."
+
+#. module: approvals
+msgid "Only draft requests can be submitted."
+msgstr "يمكن تقديم الطلبات في حالة المسودة فقط."
+
+#. module: approvals
+msgid "You must select a request type before submitting."
+msgstr "يجب اختيار نوع الطلب قبل التقديم."
+
+#. module: approvals
+msgid "The selected request type has no approvers configured."
+msgstr "نوع الطلب المحدد لا يحتوي على موافقين."
+
+#. module: approvals
+msgid "Only draft or submitted requests can be cancelled."
+msgstr "يمكن إلغاء الطلبات في حالة المسودة أو المقدمة فقط."
+
+#. module: approvals
+msgid "Only cancelled requests can be reset to draft."
+msgstr "يمكن إعادة الطلبات الملغاة فقط إلى حالة المسودة."
+
+#. module: approvals
+msgid "The minimum number of approvals must be at least 1."
+msgstr "يجب أن يكون الحد الأدنى للموافقات 1 على الأقل."

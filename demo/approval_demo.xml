@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="demo_category_purchase" model="approval.category">
+        <field name="name">Office Supplies Purchase</field>
+        <field name="approval_minimum">2</field>
+        <field name="approver_ids" eval="[Command.set([ref('base.user_admin'), ref('base.user_demo')])]"/>
+    </record>
+
+    <record id="demo_category_leave" model="approval.category">
+        <field name="name">Leave Request</field>
+        <field name="approval_minimum">1</field>
+        <field name="requires_all" eval="True"/>
+        <field name="approver_ids" eval="[Command.set([ref('base.user_admin')])]"/>
+    </record>
+
+    <record id="demo_request_laptops" model="approval.request">
+        <field name="name">Buy 3 laptops for the design team</field>
+        <field name="category_id" ref="demo_category_purchase"/>
+        <field name="request_owner_id" ref="base.user_demo"/>
+        <field name="description">Replacement machines for the design team.</field>
+    </record>
+
+    <record id="demo_request_leave" model="approval.request">
+        <field name="name">Annual leave - 5 days</field>
+        <field name="category_id" ref="demo_category_leave"/>
+        <field name="request_owner_id" ref="base.user_demo"/>
+    </record>
+
+</odoo>
